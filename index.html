@@ -140,6 +140,87 @@ td.n,th.n{text-align:left;white-space:nowrap}
 footer{color:var(--muted);text-align:center;font-size:.85rem;margin-top:28px}
 .state{padding:60px 20px;text-align:center;color:var(--muted)}
 
+
+/* ---- البحث عن طالب */
+.finder{position:relative;z-index:5;margin-top:18px;max-width:560px}
+.finder label{display:block;font-size:.92rem;opacity:.9;margin-bottom:6px}
+.finder .box{display:flex;align-items:center;gap:8px;background:#fff;border-radius:14px;padding:4px 6px 4px 14px;
+  box-shadow:0 10px 30px -12px rgba(15,23,42,.5)}
+.finder svg{flex:none;color:var(--muted);margin-right:8px}
+.finder input{flex:1;min-width:0;border:0;outline:0;font:inherit;font-size:1.05rem;color:var(--ink);padding:10px 4px;background:transparent}
+.finder .box:focus-within{box-shadow:0 0 0 3px #a5f3fc,0 10px 30px -12px rgba(15,23,42,.5)}
+.finder .hint{font-size:.82rem;opacity:.75;margin-top:6px;min-height:1.2em}
+.hits{position:absolute;top:100%;right:0;left:0;margin:6px 0 0;padding:6px;list-style:none;background:#fff;color:var(--ink);
+  border-radius:14px;box-shadow:0 24px 50px -16px rgba(15,23,42,.45);max-height:min(60vh,430px);overflow:auto}
+.hits[hidden]{display:none}
+.hits li{padding:9px 12px;border-radius:10px;cursor:pointer;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.hits li[aria-selected=true],.hits li:hover{background:#eef2ff}
+.hits li b{font-weight:600}
+.hits li small{color:var(--muted);font-size:.8rem;display:block}
+.hits li .tag{font-size:.78rem;border-radius:999px;padding:1px 10px;white-space:nowrap;flex:none}
+.hits .none{color:var(--muted);cursor:default;justify-content:center}
+.hits .none:hover{background:none}
+.tag.owe{background:#ffedd5;color:#9a3412}.tag.ok{background:#d1fae5;color:#065f46}.tag.cr{background:#e0e7ff;color:#3730a3}
+
+/* ---- تقرير الطالب */
+.sheet-back{position:fixed;inset:0;background:rgba(30,27,75,.45);z-index:40;display:flex;justify-content:center;
+  align-items:flex-start;overflow:auto;padding:24px 12px}
+.sheet-back[hidden]{display:none}
+.sheet:focus{outline:none}
+.sheet{background:#fff;border-radius:22px;width:100%;max-width:900px;box-shadow:0 30px 80px -20px rgba(15,23,42,.6);overflow:hidden}
+.sheet-head{background:linear-gradient(135deg,#312e81,#0e7490);color:#fff;padding:20px 24px;display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.sheet-head h2{margin:0;font-size:clamp(1.2rem,3vw,1.5rem);line-height:1.35}
+.sheet-head p{margin:4px 0 0;opacity:.85;font-size:.9rem}
+.sheet-tools{display:flex;gap:6px;flex:none}
+.sheet-tools button{font:inherit;font-size:.9rem;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;
+  border-radius:10px;padding:5px 12px;cursor:pointer}
+.sheet-tools button:hover{background:rgba(255,255,255,.22)}
+.sheet-tools button:focus-visible{outline:3px solid #a5f3fc;outline-offset:2px}
+.sheet-body{padding:20px 24px 24px}
+.info{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px 18px;margin:0}
+.info div{border-bottom:1px dashed var(--line);padding:4px 0}
+.info dt{color:var(--muted);font-size:.8rem}
+.info dd{margin:0;font-weight:600}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 4px}
+.sum div{border-radius:14px;padding:12px 14px;background:#f5f6ff;border:1px solid var(--line)}
+.sum small{display:block;color:var(--muted);font-size:.82rem}
+.sum b{font-size:1.3rem}
+.sum .owe{background:#fff7ed;border-color:#fed7aa}.sum .owe b{color:var(--warn)}
+.sum .ok{background:#ecfdf5;border-color:#a7f3d0}.sum .ok b{color:var(--ok)}
+.sum .cr{background:#eef2ff;border-color:#c7d2fe}.sum .cr b{color:var(--indigo)}
+.verdict{margin:10px 0 0;font-weight:700}
+.charge{border:1px solid var(--line);border-radius:16px;margin-top:16px;overflow:hidden}
+.charge-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:10px 16px;background:#f8f9ff}
+.charge-h h4{margin:0;font-size:1rem}
+.charge-h h4 span{color:var(--muted);font-weight:400;font-size:.9rem}
+.badge{font-size:.8rem;border-radius:999px;padding:2px 12px;font-weight:600}
+.figs{display:flex;flex-wrap:wrap;gap:6px 22px;padding:10px 16px;font-size:.9rem;border-bottom:1px solid var(--line)}
+.figs span{color:var(--muted)}
+.figs b{color:var(--ink);margin-right:4px}
+.charge table{margin:0}
+.charge td,.charge th{padding:8px 16px}
+.charge tr:last-child td{border-bottom:0}
+.charge .part{display:block;color:var(--muted);font-size:.78rem}
+.charge .empty{color:var(--muted);padding:12px 16px;margin:0;font-size:.9rem}
+.sheet-foot{color:var(--muted);font-size:.8rem;margin-top:18px;text-align:center}
+body.sheet-open{overflow:hidden}
+@media (max-width:560px){
+  .sum{grid-template-columns:1fr}
+  .sheet-head{flex-direction:column}
+  .sheet-body{padding:16px}
+  .charge td,.charge th{padding:7px 10px}
+}
+@media print{
+  body.sheet-open>*:not(.sheet-back){display:none!important}
+  body.sheet-open{background:#fff}
+  .sheet-back{position:static;background:none;padding:0;overflow:visible}
+  .sheet{box-shadow:none;border-radius:0;max-width:none}
+  .sheet-head{background:none;color:#000;border-bottom:2px solid #000;padding:0 0 10px}
+  .sheet-tools{display:none}
+  .sheet-body{padding:12px 0}
+  .charge{break-inside:avoid}
+}
+
 @media (max-width:820px){
   .mlabels span{font-size:.62rem}
   .grid2{grid-template-columns:1fr}
@@ -169,6 +250,16 @@ footer{color:var(--muted);text-align:center;font-size:.85rem;margin-top:28px}
       </div>
     </div>
     <div class="updated" id="updated" hidden><i aria-hidden="true"></i><span></span></div>
+    <div class="finder" id="finder" hidden>
+      <label for="q">البحث عن طالب</label>
+      <div class="box">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="اكتب اسم الطالب أو جزءاً منه" autocomplete="off" spellcheck="false"
+               role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="hits">
+      </div>
+      <ul class="hits" id="hits" role="listbox" aria-label="نتائج البحث" hidden></ul>
+      <div class="hint" id="qhint" aria-live="polite"></div>
+    </div>
   </div>
 </header>
 
@@ -176,6 +267,15 @@ footer{color:var(--muted);text-align:center;font-size:.85rem;margin-top:28px}
   <div class="hero state" id="loading">جارٍ تحميل الإحصائيات…</div>
 </main>
 <div class="tip" id="tip" role="status" aria-live="polite"></div>
+<div class="sheet-back" id="sheet" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" tabindex="-1">
+    <div class="sheet-head">
+      <div><h2 id="sheet-title"></h2><p id="sheet-sub"></p></div>
+      <div class="sheet-tools"><button type="button" id="sheet-print">طباعة</button><button type="button" id="sheet-close">إغلاق</button></div>
+    </div>
+    <div class="sheet-body" id="sheet-body"></div>
+  </div>
+</div>
 
 <script>
 (function(){
@@ -197,8 +297,10 @@ function short(n){
   return {v:fmt(n),u:""};
 }
 function shortTxt(n){var s=short(n);return s.v+(s.u?" "+s.u:"")}
-function dateAr(iso){var d=new Date(iso+"T00:00:00");return DAYS[d.getDay()]+" "+d.getDate()+" "+MONTHS[d.getMonth()]+" "+d.getFullYear()}
-function dm(iso){var d=new Date(iso+"T00:00:00");return d.getDate()+" "+MONTHS[d.getMonth()]}
+function p2(n){return (n<10?"0":"")+n}
+function ymd(iso){var d=new Date(iso+"T00:00:00");return d.getFullYear()+"/"+p2(d.getMonth()+1)+"/"+p2(d.getDate())}
+function dateAr(iso){var d=new Date(iso+"T00:00:00");return DAYS[d.getDay()]+" "+ymd(iso)}
+function dm(iso){return ymd(iso)}
 function pct(a,b){return b?Math.round(a*1000/b)/10:0}
 function pc(a,b){return "<bdi>"+pct(a,b)+"%</bdi>"}
 
@@ -332,12 +434,110 @@ function render(){
      '<section class="panel" aria-labelledby="h-st"><h3 id="h-st">الطلبة المستمرون</h3><p class="sub">'+fmt(St.active)+' طالباً مستمراً · '+fmt(St.graduated)+' متخرجاً</p>'+
        '<ul class="list st">'+typ+'</ul><ul class="list st" style="margin-top:10px">'+degs+'</ul></section></div>';
 
-  h+='<footer>الأرقام مجمّعة ولا تتضمن أي بيانات شخصية للطلبة · '+esc(S.unit)+' · '+esc(S.college)+'<br>designed by OMAR INAAM</footer>';
+  h+='<footer>بيانات الصندوق كما في سجلات الشعبة · '+esc(S.unit)+' · '+esc(S.college)+'<br>designed by OMAR INAAM</footer>';
   var app=document.getElementById("app");app.innerHTML=h;
   app.querySelectorAll(".years button").forEach(function(b){b.addEventListener("click",function(){year=b.getAttribute("data-y");render();
     try{history.replaceState(null,"","#"+year)}catch(e){}})});
   bindTips(app);
 }
+
+
+// =================================================================== البحث عن طالب
+var P=null,PI=[],hits=[],sel=-1,lastFocus=null;
+var finder=document.getElementById("finder"),q=document.getElementById("q"),hl=document.getElementById("hits"),qhint=document.getElementById("qhint");
+var sheet=document.getElementById("sheet");
+function norm(x){
+  return String(x||"").replace(/[ً-ٰٟـ]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي")
+    .replace(/ؤ/g,"و").replace(/ئ/g,"ي").replace(/[^؀-ۿa-z0-9 ]/gi," ").replace(/\s+/g," ").trim().toLowerCase();
+}
+function stateOf(p){
+  if(p.owed>0) return {c:"owe",t:"عليه "+fmt(p.owed)};
+  if(p.credit>0) return {c:"cr",t:"له "+fmt(p.credit)};
+  return {c:"ok",t:"بريء الذمة"};
+}
+function search(){
+  var v=norm(q.value);
+  if(v.length<2){hl.hidden=true;q.setAttribute("aria-expanded","false");qhint.textContent=v?"اكتب حرفين على الأقل":"";return}
+  var words=v.split(" "),res=[];
+  for(var i=0;i<PI.length;i++){
+    var nm=PI[i],ok=true;
+    for(var w=0;w<words.length;w++){if(nm.indexOf(words[w])<0){ok=false;break}}
+    if(ok) res.push({i:i,r:nm.indexOf(v)===0?0:(nm.indexOf(" "+v)>=0||nm.indexOf(v)>=0?1:2)});
+  }
+  res.sort(function(a,b){return a.r-b.r||(PI[a.i]<PI[b.i]?-1:1)});
+  var total=res.length;hits=res.slice(0,40).map(function(x){return x.i});sel=hits.length?0:-1;
+  hl.innerHTML=hits.length?hits.map(function(ix,k){var p=P[ix],st=stateOf(p);
+    return '<li role="option" id="h'+k+'" data-k="'+k+'" aria-selected="'+(k===sel)+'"><span><b>'+esc(p.n)+'</b><small>'+
+      esc([p.t,p.dp,p.a?"قبول "+p.a:"",p.s!=="مستمر"?p.s:""].filter(Boolean).join(" · "))+'</small></span><span class="tag '+st.c+'">'+esc(st.t)+'</span></li>'}).join("")
+    :'<li class="none">لا يوجد طالب بهذا الاسم</li>';
+  hl.hidden=false;q.setAttribute("aria-expanded","true");
+  if(sel>=0) q.setAttribute("aria-activedescendant","h0"); else q.removeAttribute("aria-activedescendant");
+  qhint.textContent=total>40?"ظهر أول 40 من "+fmt(total)+" نتيجة. أكمل كتابة الاسم لتضييق البحث.":(total?fmt(total)+" نتيجة":"");
+}
+function mark(k){
+  sel=k;hl.querySelectorAll("li[role=option]").forEach(function(li,j){li.setAttribute("aria-selected",j===k)});
+  var el=document.getElementById("h"+k);if(el){el.scrollIntoView({block:"nearest"});q.setAttribute("aria-activedescendant","h"+k)}
+}
+q.addEventListener("input",search);
+q.addEventListener("focus",function(){if(norm(q.value).length>=2)search()});
+q.addEventListener("keydown",function(e){
+  if(hl.hidden||!hits.length){if(e.key==="Escape"){hl.hidden=true}return}
+  if(e.key==="ArrowDown"){e.preventDefault();mark((sel+1)%hits.length)}
+  else if(e.key==="ArrowUp"){e.preventDefault();mark((sel-1+hits.length)%hits.length)}
+  else if(e.key==="Enter"){e.preventDefault();if(sel>=0)openReport(hits[sel])}
+  else if(e.key==="Escape"){hl.hidden=true;q.setAttribute("aria-expanded","false")}
+});
+hl.addEventListener("mousedown",function(e){var li=e.target.closest("li[data-k]");if(li){e.preventDefault();openReport(hits[+li.getAttribute("data-k")])}});
+document.addEventListener("click",function(e){if(!finder.contains(e.target)){hl.hidden=true;q.setAttribute("aria-expanded","false")}});
+
+var BADGE={"بريء الذمة":["#d1fae5","#065f46"],"مسدد جزئياً":["#fef3c7","#92400e"],"مطلوب":["#fee2e2","#991b1b"],"يطالب":["#e0e7ff","#3730a3"]};
+function openReport(ix){
+  var p=P[ix];hl.hidden=true;q.setAttribute("aria-expanded","false");lastFocus=document.activeElement;
+  document.getElementById("sheet-title").textContent=p.n;
+  document.getElementById("sheet-sub").textContent="التقرير المالي للطالب · "+(S&&S.college||"");
+  var info=[["نوع الدراسة",p.t],["الشهادة",p.g],["القسم",p.dp],["قناة القبول",p.ch],["سنة القبول",p.a],
+    ["أمر القبول",[p.ao,p.ad?ymd(p.ad):""].filter(Boolean).join(" في ")],
+    ["حالة الطالب",p.s+(p.so||p.sd?" ("+[p.so?"أمر "+p.so:"",p.sd?ymd(p.sd):""].filter(Boolean).join(" في ")+")":"")]];
+  var h='<dl class="info">'+info.filter(function(x){return x[1]}).map(function(x){return '<div><dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd></div>'}).join("")+'</dl>';
+  var st=stateOf(p);
+  h+='<div class="sum"><div><small>مجموع المستحق بعد التخفيض</small><b>'+fmt(p.net)+'</b></div>'+
+     '<div class="ok"><small>المسدَّد</small><b>'+fmt(p.paid)+'</b></div>'+
+     (p.credit>0&&!p.owed?'<div class="cr"><small>مبلغ زائد للطالب</small><b>'+fmt(p.credit)+'</b></div>'
+                         :'<div class="'+(p.owed?"owe":"ok")+'"><small>المتبقي عليه</small><b>'+fmt(p.owed)+'</b></div>')+'</div>';
+  h+='<p class="verdict" style="color:'+(st.c==="owe"?"var(--warn)":st.c==="cr"?"var(--indigo)":"var(--ok)")+'">'+
+     (p.owed>0?"متبقٍ على الطالب: "+fmt(p.owed)+" دينار"+(p.credit>0?" (وله مبلغ زائد "+fmt(p.credit)+" دينار في سنة أخرى)":""):
+      p.credit>0?"الطالب سدّد أكثر من المستحق بمبلغ "+fmt(p.credit)+" دينار":"الطالب بريء الذمة")+'</p>';
+  if(!p.c.length) h+='<p class="sub" style="margin-top:14px">لا توجد أقساط مسجّلة لهذا الطالب.</p>';
+  p.c.forEach(function(c){
+    var b=BADGE[c.sl]||["#eef0fb","#3f3d6b"];
+    h+='<section class="charge"><div class="charge-h"><h4>'+esc(c.y)+' — '+esc(c.k)+(c.st?' <span>('+esc(c.st)+')</span>':"")+'</h4>'+
+       '<span class="badge" style="background:'+b[0]+';color:'+b[1]+'">'+esc(c.sl)+'</span></div>'+
+       '<div class="figs"><span>القسط<b>'+fmt(c.g)+'</b></span>'+(c.ds?'<span>التخفيض<b>'+fmt(c.ds)+'</b></span><span>بعد التخفيض<b>'+fmt(c.net)+'</b></span>':"")+
+       '<span>المسدَّد<b>'+fmt(c.p)+'</b></span><span>'+(c.r<0?"زائد للطالب":"المتبقي")+'<b>'+fmt(Math.abs(c.r))+'</b></span></div>';
+    if(c.e.length){
+      h+='<div class="table-scroll"><table><thead><tr><th>البيان</th><th>رقم الوصل</th><th>التاريخ</th><th class="n">المبلغ</th></tr></thead><tbody>'+
+        c.e.map(function(e){return '<tr><td>'+esc(e.l)+(e.m==="صك"?' <span class="part">بصك</span>':"")+'</td><td><bdi>'+esc(e.no||"—")+'</bdi></td><td><bdi>'+ymd(e.d)+'</bdi></td><td class="n">'+
+          (e.a<0?"−":"")+fmt(Math.abs(e.a))+(e.w?'<span class="part">جزء من وصل مبلغه '+fmt(e.w)+'</span>':"")+'</td></tr>'}).join("")+'</tbody></table></div>';
+    } else h+='<p class="empty">لا توجد وصولات على هذا القسط.</p>';
+    h+='</section>';
+  });
+  var g=P.generated_at||"";
+  h+='<p class="sheet-foot">المبالغ بالدينار العراقي · البيانات حتى '+(g?dateAr(g.slice(0,10)):"")+' · للاستفسار راجع شعبة الحسابات</p>';
+  document.getElementById("sheet-body").innerHTML=h;
+  sheet.hidden=false;document.body.classList.add("sheet-open");sheet.scrollTop=0;
+  sheet.querySelector(".sheet").focus();
+}
+function closeReport(){sheet.hidden=true;document.body.classList.remove("sheet-open");if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+document.getElementById("sheet-close").addEventListener("click",closeReport);
+document.getElementById("sheet-print").addEventListener("click",function(){window.print()});
+sheet.addEventListener("click",function(e){if(e.target===sheet)closeReport()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!sheet.hidden)closeReport()});
+
+fetch("data/students.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw r;return r.json()}).then(function(d){
+  if(d.disabled||!d.students||!d.students.length) return;
+  P=d.students;P.generated_at=d.generated_at;PI=P.map(function(x){return norm(x.n)});
+  finder.hidden=false;
+}).catch(function(){});
 
 fetch("data/stats.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw r;return r.json()}).then(function(d){
   S=d;
